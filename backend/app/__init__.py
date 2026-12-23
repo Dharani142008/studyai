@@ -8,23 +8,24 @@ from app.services.store import create_store
 
 def create_app():
     app = Flask(__name__)
+
     config = Config()
     app.config.from_object(config)
     app.config["HAS_FIREBASE"] = config.has_firebase
 
-   CORS(
-    app,
-    resources={
-        r"/api/*": {
-            "origins": [
-                "http://localhost:5173",
-                "http://127.0.0.1:5173",
-                "https://studyai-studyai13.vercel.app",
-            ]
-        }
-    },
-    supports_credentials=True,
-)
+    CORS(
+        app,
+        resources={
+            r"/api/*": {
+                "origins": [
+                    "http://localhost:5173",
+                    "http://127.0.0.1:5173",
+                    "https://studyai-studyai13.vercel.app",
+                ]
+            }
+        },
+        supports_credentials=True,
+    )
 
     app.store = create_store(config)
     app.ai_service = AiService(config)
@@ -41,7 +42,10 @@ def create_app():
 
     @app.errorhandler(413)
     def too_large(_e):
-        return jsonify({"error": "file_too_large", "maxMb": config.MAX_UPLOAD_MB}), 413
+        return jsonify({
+            "error": "file_too_large",
+            "maxMb": config.MAX_UPLOAD_MB
+        }), 413
 
     @app.errorhandler(404)
     def not_found(_e):

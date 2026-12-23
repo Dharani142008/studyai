@@ -7,6 +7,9 @@ load_dotenv()
 
 class Config:
     SECRET_KEY = os.getenv("FLASK_SECRET_KEY", "dev-secret-change-me")
+        SESSION_COOKIE_SAMESITE = "None"
+    SESSION_COOKIE_SECURE = True
+    SESSION_COOKIE_HTTPONLY = True
     PORT = int(os.getenv("FLASK_PORT", "5050"))
 
     GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip()

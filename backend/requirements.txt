@@ -1,0 +1,8 @@
+flask
+flask-cors
+python-dotenv
+groq
+firebase-admin
+pypdf
+python-docx
+python-pptx

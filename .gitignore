@@ -1,0 +1,19 @@
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Backend
+backend/venv/
+backend/__pycache__/
+backend/app/**/__pycache__/
+backend/.env
+backend/instance/
+backend/uploads/
+backend/*.db
+
+# Firebase credentials — never commit these
+**/firebase-adminsdk*.json
+**/*serviceAccountKey*.json
+
+# OS
+.DS_Store

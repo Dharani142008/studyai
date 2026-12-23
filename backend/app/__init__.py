@@ -12,11 +12,19 @@ def create_app():
     app.config.from_object(config)
     app.config["HAS_FIREBASE"] = config.has_firebase
 
-    CORS(
-        app,
-        resources={r"/api/*": {"origins": ["http://localhost:5173", "http://127.0.0.1:5173"]}},
-        supports_credentials=True,
-    )
+   CORS(
+    app,
+    resources={
+        r"/api/*": {
+            "origins": [
+                "http://localhost:5173",
+                "http://127.0.0.1:5173",
+                "https://studyai-studyai13.vercel.app",
+            ]
+        }
+    },
+    supports_credentials=True,
+)
 
     app.store = create_store(config)
     app.ai_service = AiService(config)

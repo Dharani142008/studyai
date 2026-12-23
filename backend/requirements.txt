@@ -6,3 +6,4 @@ firebase-admin
 pypdf
 python-docx
 python-pptx
+gunicorn

@@ -18,10 +18,11 @@ def create_app():
         resources={
             r"/api/*": {
                 "origins": [
-                    "http://localhost:5173",
-                    "http://127.0.0.1:5173",
-                    "https://studyai-studyai13.vercel.app",
-                ]
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "https://studyai-studyai13.vercel.app",
+    "https://studyai-oudr3pq63-studyai13.vercel.app",
+]
             }
         },
         supports_credentials=True,
